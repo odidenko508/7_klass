@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кібер-Квест 7: Цифровий Відео-Світ | Інформатика 7 клас</title>
+    <!-- STREAMING_CHUNK: Loading external resources and fonts... -->
+    <!-- Tailwind CSS для стильного сучасного інтерфейсу -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Підключення іконок Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Сучасні шрифти Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- STREAMING_CHUNK: Defining core neon and media style guides... -->
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top, #022c22 0%, #0f172a 100%);
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        .neon-shadow-teal {
+            box-shadow: 0 0 15px rgba(20, 184, 166, 0.4);
+        }
+        .neon-shadow-emerald {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+        .neon-shadow-amber {
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+        }
+        .neon-shadow-rose {
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.4);
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .pulse-light {
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+        .screen-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .print-area {
+                background: white !important;
+                color: black !important;
+                border: 4px double #0f172a !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 flex flex-col justify-between overflow-x-hidden selection:bg-teal-500 selection:text-white">
+
+    <!-- STREAMING_CHUNK: Styling and rendering header with real-time score... -->
+    <!-- Header квесту -->
+    <header class="bg-slate-900/85 backdrop-blur-md border-b border-teal-500/20 py-4 px-6 sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-gradient-to-br from-teal-500 to-emerald-600 rounded-xl text-white neon-shadow-teal">
+                    <i class="fa-solid fa-clapperboard text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-extrabold tracking-tight bg-gradient-to-r from-teal-400 via-emerald-200 to-cyan-400 bg-clip-text text-transparent">Цифровий Відео-Світ: Кібер-Квест 🎬</h1>
+                    <p class="text-xs text-teal-300 font-semibold tracking-wider uppercase">Лабораторна місія • Інформатика 7 клас • 24 випробування</p>
+                </div>
+            </div>
+            <!-- Показники користувача -->
+            <div id="header-stats" class="hidden flex flex-wrap items-center justify-center gap-3 text-xs">
+                <div class="bg-slate-800 border border-slate-700/50 rounded-lg px-3 py-1.5 flex items-center gap-2">
+                    <span class="text-slate-400">Гравець:</span>
+                    <span id="stat-username" class="font-bold text-teal-400">Учень</span>
+                </div>
+                <div class="bg-slate-800 border border-slate-700/50 rounded-lg px-3 py-1.5 flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-teal-400"></i>
+                    <span class="text-slate-400">Оцінка:</span>
+                    <span id="stat-grade" class="font-bold text-teal-400">0.0 / 6</span>
+                </div>
+                <div class="bg-slate-800 border border-slate-700/50 rounded-lg px-3 py-1.5 flex items-center gap-2">
+                    <i class="fa-solid fa-heart text-rose-400"></i>
+                    <span class="text-slate-400">Живе щит-поле:</span>
+                    <span id="stat-shield" class="font-bold text-rose-400">100%</span>
+                </div>
+                <div class="bg-slate-800 border border-slate-700/50 rounded-lg px-3 py-1.5 flex items-center gap-2">
+                    <i class="fa-solid fa-coins text-amber-400"></i>
+                    <span class="text-slate-400">Очки:</span>
+                    <span id="stat-score" class="font-bold text-amber-400">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- STREAMING_CHUNK: Building the Authentication Screen for Grade 7... -->
+    <!-- Головна робоча зона -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-grow flex flex-col justify-center items-center">
+
+        <!-- ЕКРАН 1: РЕЄСТРАЦІЯ УЧНЯ -->
+        <div id="screen-auth" class="screen-transition w-full max-w-xl bg-slate-900/90 border border-teal-500/30 rounded-3xl p-8 shadow-2xl relative overflow-hidden my-auto">
+            <div class="absolute -top-12 -right-12 w-40 h-40 bg-teal-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-12 -left-12 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl"></div>
+
+            <div class="text-center space-y-4 mb-8">
+                <div class="inline-block relative">
+                    <span class="absolute -top-1 -right-1 flex h-4 w-4">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-4 w-4 bg-teal-500"></span>
+                    </span>
+                    <div class="w-20 h-20 bg-gradient-to-tr from-teal-500 to-emerald-950 rounded-full flex items-center justify-center text-4xl shadow-lg border border-teal-400/30 mx-auto">
+                        🐱‍🎥
+                    </div>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white">Відео-Кібер-Квест 7 Клас</h2>
+                <p class="text-sm text-slate-300 max-w-md mx-auto">
+                    Привіт, досліднику медіапростору! На тебе чекає інтерактивна місія з **24 випробувань** про культуру відео, критичне мислення та безпеку в мережі.
+                </p>
+            </div>
+
+            <!-- Форма авторизації -->
+            <div class="space-y-4 max-w-md mx-auto">
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-teal-300 uppercase tracking-wider">Прізвище</label>
+                    <div class="relative">
+                        <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-teal-400/60"></i>
+                        <input type="text" id="input-lastname" placeholder="Введіть прізвище" class="w-full bg-slate-950 border border-teal-500/20 text-white rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-500/20 transition-all">
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-teal-300 uppercase tracking-wider">Ім'я</label>
+                    <div class="relative">
+                        <i class="fa-regular fa-id-card absolute left-3.5 top-1/2 -translate-y-1/2 text-teal-400/60"></i>
+                        <input type="text" id="input-firstname" placeholder="Введіть ім'я" class="w-full bg-slate-950 border border-teal-500/20 text-white rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-500/20 transition-all">
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-teal-300 uppercase tracking-wider">Клас</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-graduation-cap absolute left-3.5 top-1/2 -translate-y-1/2 text-teal-400/60"></i>
+                        <select id="input-class" class="w-full bg-slate-950 border border-teal-500/20 text-white rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-500/20 transition-all appearance-none cursor-pointer">
+                            <option value="7-А">7-А клас</option>
+                            <option value="7-Б">7-Б клас</option>
+                            <option value="7-В">7-В клас</option>
+                            <option value="7-Г">7-Г клас</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="startQuest()" class="w-full bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-750 text-white font-bold py-3.5 rounded-xl transition-all hover:scale-[1.02] shadow-lg shadow-teal-500/20 flex items-center justify-center gap-2 text-sm uppercase tracking-wide">
+                        <span>Почати кібер-політ</span>
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STREAMING_CHUNK: Setting up the Game board structure... -->
+        <!-- ЕКРАН 2: ІГРОВИЙ ЕКРАН КВЕСТУ -->
+        <div id="screen-game" class="screen-transition hidden w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch my-auto">
+            
+            <!-- Ліва панель: Хід квесту та Маскот Гід -->
+            <div class="lg:col-span-4 flex flex-col justify-between gap-6">
+                <!-- Карта прогресу -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg flex flex-col gap-3">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <span class="text-xs font-bold text-teal-300 uppercase tracking-wider">Прогрес місії (7 Клас)</span>
+                        <span id="level-indicator" class="text-xs bg-teal-500/10 border border-teal-500/30 text-teal-300 px-2 py-0.5 rounded-full font-bold">1 з 24</span>
+                    </div>
+                    
+                    <!-- Візуальні вузли прогресу -->
+                    <div class="grid grid-cols-6 gap-2 py-2" id="progress-dots-container">
+                        <!-- Генерується динамічно за допомогою JS (24 вузли) -->
+                    </div>
+
+                    <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden">
+                        <div id="overall-progress-bar" class="bg-gradient-to-r from-teal-500 to-emerald-500 h-full w-[4%]" style="transition: width 0.5s ease;"></div>
+                    </div>
+                </div>
+
+                <!-- Гід Кібер-Кіт Медіа-Режисер -->
+                <div class="bg-teal-950/40 border border-teal-900/60 rounded-2xl p-5 shadow-md flex items-start gap-4 relative overflow-hidden flex-grow">
+                    <div class="absolute -bottom-10 -right-10 w-24 h-24 bg-teal-500/10 rounded-full blur-xl"></div>
+                    <div id="mascot-emoji" class="text-5xl shrink-0 transition-all duration-300 animate-bounce">🐱‍🎥</div>
+                    <div class="space-y-1.5 z-10">
+                        <h4 class="text-xs font-bold text-teal-300 uppercase tracking-wider">Кібер-Режисер Медіа-Кіт</h4>
+                        <p id="mascot-text" class="text-xs text-slate-300 leading-relaxed transition-all duration-300">
+                            Привіт! Я твій особистий режисерський гід. Наша мета — навчитися розуміти сучасне відео та медіа-простір як професіонали. Почнімо!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Зібрані бейджі / досягнення -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col gap-2">
+                    <h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Кібер-Бейджі 7 класу:</h5>
+                    <div class="flex gap-4 items-center justify-center py-1">
+                        <div id="badge-1" class="opacity-30 transition-all duration-300 flex flex-col items-center text-center">
+                            <span class="text-2xl" title="Культурний блогер">🎥</span>
+                            <span class="text-[9px] text-slate-400 mt-1 font-semibold">Відео-Культура</span>
+                        </div>
+                        <div id="badge-2" class="opacity-30 transition-all duration-300 flex flex-col items-center text-center">
+                            <span class="text-2xl" title="Детектор фейків">🔍</span>
+                            <span class="text-[9px] text-slate-400 mt-1 font-semibold">Критик-Експерт</span>
+                        </div>
+                        <div id="badge-3" class="opacity-30 transition-all duration-300 flex flex-col items-center text-center">
+                            <span class="text-2xl" title="Цифровий іміджмейкер">⭐</span>
+                            <span class="text-[9px] text-slate-400 mt-1 font-semibold">Відео-Образ</span>
+                        </div>
+                        <div id="badge-4" class="opacity-30 transition-all duration-300 flex flex-col items-center text-center">
+                            <span class="text-2xl" title="Юний ІТ-Спеціаліст">💻</span>
+                            <span class="text-[9px] text-slate-400 mt-1 font-semibold">ІТ-Кіберспортер</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STREAMING_CHUNK: Designing the central quiz card layout... -->
+            <!-- Права панель: Поточне випробування / Завдання -->
+            <div class="lg:col-span-8 flex flex-col justify-between bg-slate-900/90 border border-teal-500/20 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-24 -left-24 w-48 h-48 bg-teal-500/5 rounded-full blur-3xl"></div>
+
+                <!-- Індикатор теми та таймер -->
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span id="topic-tag" class="bg-teal-500/10 border border-teal-500/20 text-teal-400 px-3 py-1 rounded-full font-bold">Тема 1: Культура відеоконтенту</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-xs text-slate-400">
+                        <i class="fa-regular fa-clock text-amber-400"></i>Час на відповідь: <span id="timer-text" class="font-mono font-bold text-slate-200">25s</span>
+                    </div>
+                </div>
+
+                <!-- Контейнер самого запитання -->
+                <div class="flex-grow flex flex-col justify-center space-y-6 min-h-[280px]">
+                    <div class="space-y-2">
+                        <span id="question-step" class="text-xs font-semibold text-teal-400 tracking-wider block uppercase">Випробування 01</span>
+                        <h3 id="question-title" class="text-lg md:text-xl font-bold text-white leading-snug">Завантаження запитання...</h3>
+                    </div>
+
+                    <!-- Зона варіантів відповіді -->
+                    <div id="answers-container" class="grid grid-cols-1 gap-3 py-2">
+                        <!-- Генерується автоматично JS -->
+                    </div>
+                </div>
+
+                <!-- Нижня навігаційна частина -->
+                <div class="flex items-center justify-between border-t border-slate-800 pt-4 mt-6">
+                    <span class="text-xs text-slate-500">Оберіть правильну відповідь, щоб продовжити місію</span>
+                    <button id="next-btn" onclick="submitCurrentStep()" disabled class="bg-slate-800 text-slate-400 border border-slate-700 font-bold px-6 py-2.5 rounded-xl text-sm transition-all hover:scale-[1.02] flex items-center gap-2">
+                        <span>Зафіксувати відповідь</span>
+                        <i class="fa-solid fa-circle-check"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- STREAMING_CHUNK: Structuring the final certificate layout... -->
+        <!-- ЕКРАН 3: ФІНАЛЬНИЙ РЕЗУЛЬТАТ ТА СЕРТИФІКАТ -->
+        <div id="screen-result" class="screen-transition hidden w-full max-w-4xl bg-slate-900/90 border border-teal-500/30 rounded-3xl p-8 shadow-2xl relative overflow-hidden my-4 no-print">
+            <div class="absolute -top-12 -right-12 w-48 h-48 bg-teal-500/10 rounded-full blur-3xl"></div>
+            
+            <div class="text-center space-y-3 mb-8">
+                <div class="w-16 h-16 bg-teal-500/20 text-teal-400 rounded-full flex items-center justify-center text-3xl mx-auto shadow-lg shadow-teal-500/10">
+                    🏆
+                </div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white">Квест пройдено! Вітаємо!</h2>
+                <p class="text-sm text-slate-300 max-w-lg mx-auto">
+                    Прекрасна робота! Ти успішно завершив аналітичну місію з вивчення цифрових медіа-технологій. Твій рапорт успішності розробника готовий:
+                </p>
+            </div>
+
+            <!-- Зведена статистика розробника -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-8">
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl text-center space-y-1">
+                    <span class="text-xs text-slate-400 block uppercase font-semibold">Підсумкова оцінка</span>
+                    <span id="final-grade" class="text-3xl font-extrabold text-teal-400">0 / 6</span>
+                    <span class="text-[10px] text-slate-500 block">максимум 6 балів</span>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl text-center space-y-1">
+                    <span class="text-xs text-slate-400 block uppercase font-semibold">Фінальний Рахунок</span>
+                    <span id="final-score" class="text-3xl font-extrabold text-amber-400">0</span>
+                    <span class="text-[10px] text-slate-500 block">ігрових очок + бонуси</span>
+                </div>
+                <div id="final-shield-card" class="bg-slate-950 border border-slate-800 p-4 rounded-xl text-center space-y-1">
+                    <span class="text-xs text-slate-400 block uppercase font-semibold">Збережений Щит</span>
+                    <span id="final-shield" class="text-3xl font-extrabold text-emerald-400">100%</span>
+                    <span class="text-[10px] text-slate-500 block">стійкість до маніпуляцій</span>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl text-center space-y-1">
+                    <span class="text-xs text-slate-400 block uppercase font-semibold">Цифровий Ранг</span>
+                    <span id="final-rank" class="text-sm font-bold text-teal-400">Початківець</span>
+                    <span class="text-[10px] text-slate-500 block">визначено автоматично</span>
+                </div>
+            </div>
+
+            <!-- Блок друкованого сертифікату -->
+            <div id="certificate" class="bg-white text-slate-900 border-8 border-teal-950 p-6 sm:p-12 rounded-2xl shadow-inner max-w-2xl mx-auto relative overflow-hidden print-area">
+                <div class="absolute top-2 left-2 right-2 bottom-2 border border-teal-900/30 pointer-events-none rounded-lg"></div>
+                <div class="absolute -top-24 -right-24 w-60 h-60 bg-teal-50/50 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-24 -left-24 w-60 h-60 bg-emerald-50/50 rounded-full blur-2xl"></div>
+
+                <div class="text-center space-y-4 relative z-10">
+                    <span class="text-xs font-bold text-teal-700 tracking-widest uppercase block">Сертифікат проходження медіа-квесту</span>
+                    <div class="w-14 h-px bg-teal-900 mx-auto"></div>
+                    <h3 class="text-2xl sm:text-3xl font-black text-teal-950 tracking-tight">ЕКСПЕРТ ЦИФРОВИХ МЕДІА</h3>
+                    <p class="text-[11px] text-slate-500 max-w-md mx-auto italic leading-normal">
+                        Цей сертифікат підтверджує, що учень 7-го класу успішно підкорив інтерактивний квест з цифрової культури, критичного оцінювання відео та комп'ютерної грамотності.
+                    </p>
+
+                    <!-- Дані учня -->
+                    <div class="py-4 space-y-1">
+                        <span id="cert-username" class="text-xl sm:text-2xl font-extrabold text-slate-900 border-b-2 border-slate-300 pb-1 px-4 inline-block tracking-tight">Іванчук Андрій</span>
+                        <span id="cert-class" class="text-xs text-teal-600 block font-bold uppercase tracking-wider mt-1">Учень 7-А класу</span>
+                        <div id="cert-stars" class="text-amber-500 text-lg tracking-widest mt-1">★★★★★</div>
+                    </div>
+
+                    <!-- Статистика -->
+                    <div class="grid grid-cols-2 gap-4 max-w-xs mx-auto text-center py-2 border-t border-b border-slate-100 my-2">
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase block">Успішні відповіді</span>
+                            <span id="cert-accuracy" class="text-sm font-extrabold text-teal-900">24 / 24 кроків</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase block">Підсумкова Оцінка</span>
+                            <span id="cert-grade" class="text-sm font-extrabold text-teal-900">6.0 / 6 балів</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-end text-[10px] text-slate-400 mt-6 px-4">
+                        <div class="text-left space-y-1">
+                            <span>Дата: <strong id="cert-date" class="text-slate-600">19.05.2026</strong></span>
+                            <span class="block">Платформа: <strong class="text-slate-600">Informatics VideoQuest</strong></span>
+                        </div>
+                        <div class="text-right flex flex-col items-center">
+                            <span class="font-mono text-[9px] text-teal-600 font-bold">digital_code: #video_7_class_ok</span>
+                            <span class="text-[9px] text-slate-400 mt-0.5">Кібер-Режисер (Перевірено)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопки дій -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
+                <button onclick="window.print()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-3 rounded-xl text-xs uppercase tracking-wider transition-all hover:scale-[1.02] shadow-md flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> Роздрукувати / Зберегти в PDF
+                </button>
+                <button onclick="restartQuest()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold px-6 py-3 rounded-xl text-xs uppercase tracking-wider transition-all hover:scale-[1.02] flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-left"></i> Пройти знову
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Повідомлення про правильність/помилку (Toast) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-10 opacity-0 bg-slate-900 border border-teal-500/20 text-white font-bold text-sm px-5 py-4 rounded-xl shadow-2xl transition-all duration-300 flex items-center gap-3 max-w-sm">
+        <div id="toast-icon-wrapper" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0">
+            <i id="toast-icon" class="fa-solid"></i>
+        </div>
+        <div class="space-y-0.5">
+            <h4 id="toast-title" class="text-xs font-black uppercase tracking-wider">Зафіксовано відповідь</h4>
+            <p id="toast-text" class="text-xs text-slate-400 font-normal">Ми успішно записали ваші дані.</p>
+        </div>
+    </div>
+
+    <!-- Футер сайту -->
+    <footer class="bg-slate-950/80 backdrop-blur-md text-slate-500 py-4 text-center text-xs border-t border-slate-900/50 relative z-10 no-print">
+        <p>© 2026 • Лабораторний Комплекс з Цифрової Медіаграмотності. Інформатика 7 клас.</p>
+    </footer>
+
+    <!-- STREAMING_CHUNK: Preparing the comprehensive 24-step question base... -->
+    <script>
+        // Змінні гравця
+        let username = "";
+        let lastname = "";
+        let classLabel = "";
+        
+        let score = 0;
+        let shield = 100;
+        let streak = 0;
+        let currentStep = 1; // 1 to 24
+        let timer = null;
+        let timeLeft = 25; // 25s per question
+        let answersSelected = [];
+        let totalQuestions = 24;
+        let correctCount = 0;
+
+        // База з 24 запитань з темами для 7-го класу
+        const questSteps = [
+            // --- ТЕМА 1: КУЛЬТУРА ВІДЕОКОНТЕНТУ (Кроки 1-8) ---
+            {
+                id: 1,
+                topic: "Культура відеоконтенту",
+                title: "Крок 1: Творець контенту",
+                text: "Хто такий ютубер, стрімер чи відео-блогер за своєю медійною роллю у сучасному суспільстві?",
+                type: "choice",
+                options: [
+                    "Тільки розробник програмного забезпечення для комп'ютерів",
+                    "Творець (креатор) цифрового відеоконтенту, що спілкується з авдиторією",
+                    "Глядач, який пише виключно негативні коментарі під відео"
+                ],
+                answer: 1,
+                tip: "Автори відео створюють контент, збирають авдиторію та формують тренди."
+            },
+            {
+                id: 2,
+                topic: "Культура відеоконтенту",
+                title: "Крок 2: Що таке Клікбейт?",
+                text: "Що означає термін 'Клікбейт' (Clickbait), який часто зустрічається в прев'ю відео?",
+                type: "choice",
+                options: [
+                    "Технічна якість запису звуку без фонових шумів",
+                    "Вид швидкого комп'ютерного вірусу у відеофайлах",
+                    "Сенсаційний заголовок чи картинка, що вводять в оману заради переглядів"
+                ],
+                answer: 2,
+                tip: "Клікбейт стимулює натиснути на посилання через перебільшення фактів."
+            },
+            {
+                id: 3,
+                topic: "Культура відеоконтенту",
+                title: "Крок 3: Інтернет-етикет у коментарях",
+                text: "Яка поведінка у коментарях під відео відповідає правилам мережевого етикету (нетикету)?",
+                type: "choice",
+                options: [
+                    "Писати капслоком (ВЕЛИКИМИ ЛІТЕРАМИ) з купою знаків оклику",
+                    "Конструктивна, ввічлива критика чи слова подяки автору",
+                    "Перехід на особисті образи інших коментаторів у суперечці"
+                ],
+                answer: 1,
+                tip: "Культурне спілкування розвиває здорову спільноту."
+            },
+            {
+                id: 4,
+                topic: "Культура відеоконтенту",
+                title: "Крок 4: Захист авторського права",
+                text: "Як називається правовий механізм, що захищає оригінальні відеоматеріали та аудіотреки від незаконного копіювання іншими?",
+                type: "choice",
+                options: [
+                    "Авторське право (Copyright)",
+                    "Цифрова ліцензія користувача (EULA)",
+                    "Державний інтернет-патент"
+                ],
+                answer: 0,
+                tip: "Використання чужого контенту без дозволу є правовим порушенням."
+            },
+            {
+                id: 5,
+                topic: "Культура відеоконтенту",
+                title: "Крок 5: Що таке плагіат?",
+                text: "Оберіть правильне визначення явища 'плагіат' у сфері створення відеоконтенту:",
+                type: "choice",
+                options: [
+                    "Створення резервної копії відео на флешку",
+                    "Видача чужого відео або сценарію за свій власний без вказівки автора",
+                    "Монтування відео з використанням безкоштовних переходів"
+                ],
+                answer: 1,
+                tip: "Плагіат — це крадіжка інтелектуальної власності."
+            },
+            {
+                id: 6,
+                topic: "Культура відеоконтенту",
+                title: "Крок 6: Вірусний контент",
+                text: "Яке відео можна назвати справді 'вірусним' (Viral Video)?",
+                type: "choice",
+                options: [
+                    "Відеоролик, який містить комп'ютерні віруси або трояни",
+                    "Контент про здоровий спосіб життя та профілактику хвороб",
+                    "Відео, яке надзвичайно швидко стає популярним через поширення самими глядачами"
+                ],
+                answer: 2,
+                tip: "Вірусне відео передається від користувача до користувача як ланцюгова реакція."
+            },
+            {
+                id: 7,
+                topic: "Культура відеоконтенту",
+                title: "Крок 7: Відео-стріми та донати",
+                text: "Що таке 'донат' (Donation) під час прямої трансляції (стріму)?",
+                type: "choice",
+                options: [
+                    "Добровільна фінансова підтримка автора глядачами",
+                    "Назва програми для налаштування камери комп'ютера",
+                    "Спеціальний блок реклами, що перериває трансляцію"
+                ],
+                answer: 0,
+                tip: "Донати допомагають творцям покращувати якість контенту."
+            },
+            {
+                id: 8,
+                topic: "Культура відеоконтенту",
+                title: "Крок 8: Безпека у медіапросторі",
+                text: "Яку інформацію категорично заборонено озвучувати або показувати у своїх відео з міркувань безпеки?",
+                type: "choice",
+                options: [
+                    "Свою улюблену комп'ютерну гру або улюблений предмет",
+                    "Домашню адресу, номери телефонів, паролі чи банківські картки батьків",
+                    "Свою думку про прочитану художню книгу"
+                ],
+                answer: 1,
+                tip: "Особисті конфіденційні дані ніколи не мають потрапляти в інтернет."
+            },
+
+            // --- ТЕМА 2: КРИТИЧНЕ ОЦІНЮВАННЯ ВІДЕО (Кроки 9-16) ---
+            {
+                id: 9,
+                topic: "Критичне оцінювання відео",
+                title: "Крок 9: Розпізнавання фейку",
+                text: "Яка ознака найчастіше вказує на те, що відеоновина може бути фейком?",
+                type: "choice",
+                options: [
+                    "Відсутність посилань на першоджерела, надмірна емоційність та кричущий заголовок",
+                    "Наявність титрів та перекладу жестовою мовою",
+                    "Висока якість зйомки та спокійний голос диктора"
+                ],
+                answer: 0,
+                tip: "Фейки створюють для маніпуляцій, граючи на емоціях страху або здивування."
+            },
+            {
+                id: 10,
+                topic: "Критичне оцінювання відео",
+                title: "Крок 10: Джерела інформації",
+                text: "Звідки медіа-експерти радять брати підтвердження фактів, почутих у відеоролику?",
+                type: "choice",
+                options: [
+                    "З чуток в анонімних телеграм-каналах",
+                    "З офіційних державних сайтів та авторитетних світових інформагентств",
+                    "З коментарів під цим же відеороликом"
+                ],
+                answer: 1,
+                tip: "Офіційні та перевірені джерела — основа медіаграмотності."
+            },
+            {
+                id: 11,
+                topic: "Критичне оцінювання відео",
+                title: "Крок 11: Що таке Дипфейк?",
+                text: "Яка технологія стоїть за створенням 'дипфейків' (Deepfakes) у сучасних відео?",
+                type: "choice",
+                options: [
+                    "Просте накладання кольорового фільтру у відеоредакторі",
+                    "Штучний інтелект, який реалістично замінює обличчя та голос однієї людини на іншу",
+                    "Зйомка за допомогою спеціальних 3D-окулярів"
+                ],
+                answer: 1,
+                tip: "Штучний інтелект може генерувати надзвичайно реалістичні підробки зовнішності."
+            },
+            {
+                id: 12,
+                topic: "Критичне оцінювання відео",
+                title: "Крок 12: Навіщо потрібен Огляд (Review)?",
+                text: "Яка головна мета професійного критичного відеоогляду (наприклад, техніки чи фільму)?",
+                type: "choice",
+                options: [
+                    "Об'єктивно показати як плюси, так і мінуси об'єкта для допомоги глядачеві",
+                    "Тільки хвалити товар, бо за це завжди платить виробник",
+                    "Максимально розізлити авдиторію у коментарях"
+                ],
+                answer: 0,
+                tip: "Якісний огляд надає всебічну, збалансовану оцінку."
+            },
+            {
+                id: 13,
+                topic: "Критичне оцінювання відео",
+                title: "Крок 13: Спонсорство та реклама",
+                text: "Як глядачу розпізнати рекламну інтеграцію всередині популярного відео?",
+                type: "choice",
+                options: [
+                    "Блогер раптово перериває розповідь, щоб детально похвалити конкретний сервіс чи товар",
+                    "На екрані з'являється напис 'Кінець відео'",
+                    "Якість картинки раптово падає до чорно-білої"
+                ],
+                answer: 0,
+                tip: "Реклама інтегрується безпосередньо у сценарій блогера."
+            },
+            {
+                id: 14,
+                topic: "Критичне оцінювання відео",
+                title: "Крок 14: Маніпуляція монтажем",
+                text: "Яким чином монтаж може змінити зміст інтерв'ю людини на відео?",
+                type: "choice",
+                options: [
+                    "Вирізанням пауз для економії часу",
+                    "Вириванням фраз із контексту та склеюванням їх у новому маніпулятивному порядку",
+                    "Додаванням фонової тихої музики"
+                ],
+                answer: 1,
+                tip: "Відеомонтаж може повністю перекрутити сенс сказаних слів."
+            },
+            {
+                id: 15,
+                topic: "Критичне оцінювання відео",
+                title: "Крок 15: Інформаційна бульбашка",
+                text: "Чому алгоритми відеохостингів пропонують вам відео лише на схожу тематику?",
+                type: "choice",
+                options: [
+                    "Комп'ютер зламався і не може завантажити інші теми",
+                    "Вони утримують вашу увагу в 'інформаційній бульбашці' на основі ваших попередніх лайків та переглядів",
+                    "Інших відео на сервері більше не існує"
+                ],
+                answer: 1,
+                tip: "Алгоритми рекомендацій оптимізовані для максимізації часу вашого перебування на платформі."
+            },
+            {
+                id: 16,
+                topic: "Критичне оцінювання відео",
+                title: "Крок 16: Критичний аналіз джерел",
+                text: "У відео стверджують: 'Вчені довели, що шоколад лікує всі хвороби'. Чого бракує цьому твердженню для довіри?",
+                type: "choice",
+                options: [
+                    "Яскравої анімації на задньому плані",
+                    "Посилання на конкретне наукове дослідження, назви інституту та імен дослідників",
+                    "Веселої музики на фоні"
+                ],
+                answer: 1,
+                tip: "Завжди шукайте конкретні факти та посилання, а не загальні фрази 'вчені довели'."
+            },
+
+            // --- ТЕМА 3: ВЛАСНИЙ ЦИФРОВИЙ ВІДЕО-ОБРАЗ (Кроки 17-20) ---
+            {
+                id: 17,
+                topic: "Власний цифровий відео-образ",
+                title: "Крок 17: Що таке цифровий образ?",
+                text: "З чого формується твій 'цифровий образ' (цифрова ідентичність) в очах інших користувачів інтернету?",
+                type: "choice",
+                options: [
+                    "Тільки з марки твого телефону та комп'ютера",
+                    "З твоїх постів, відео, фото, коментарів та лайків, які ти залишаєш у мережі",
+                    "Виключно з оцінок у шкільному журналі"
+                ],
+                answer: 1,
+                tip: "Все, що ми робимо в мережі, створює наш цифровий портрет."
+            },
+            {
+                id: 18,
+                topic: "Власний цифровий відео-образ",
+                title: "Крок 18: Якісний звук на відео",
+                text: "Який фактор є найкритичнішим для того, щоб глядачі комфортно сприймали твою розповідь на відео?",
+                type: "choice",
+                options: [
+                    "Найдорожча відеокамера з роздільною здатністю 8К",
+                    "Чіткий, розбірливий звук без шуму вітру та відлуння",
+                    "Використання 3D-спецефектів у кожному кадрі"
+                ],
+                answer: 1,
+                tip: "Глядачі можуть вибачити слабку картинку, але поганий звук змусить їх вимкнути відео одразу."
+            },
+            {
+                id: 19,
+                topic: "Власний цифровий відео-образ",
+                title: "Крок 19: Світло для зйомки",
+                text: "Як правильно розташувати джерело світла (наприклад настільну лампу або кільцеве світло) при записі відео з веб-камери?",
+                type: "choice",
+                options: [
+                    "Поставити лампу прямо за спиною, щоб світила в потилицю",
+                    "Спрямувати світло на обличчя спереду або під невеликим кутом збоку",
+                    "Вимкнути світло взагалі та знімати в повній темряві"
+                ],
+                answer: 1,
+                tip: "Світло має освітлювати ваше обличчя, а не засліплювати камеру ззаду."
+            },
+            {
+                id: 20,
+                topic: "Власний цифровий відео-образ",
+                title: "Крок 20: Сценарій відео",
+                text: "Навіщо перед початком зйомки відео-презентації писати сценарій або план розповіді?",
+                type: "choice",
+                options: [
+                    "Це необов'язково, краще завжди говорити повну імпровізацію",
+                    "Щоб тримати чітку структуру, говорити без зайвих пауз та вкластися у хронометраж",
+                    "Цього вимагають правила роботи відеохостингів"
+                ],
+                answer: 1,
+                tip: "План допомагає уникнути слів-паразитів та зробити відео динамічним."
+            },
+
+            // --- ТЕМА 4: ЗАГАЛЬНА ІНФОРМАТИКА 7 КЛАС (Кроки 21-24) ---
+            {
+                id: 21,
+                topic: "Загальна інформатика",
+                title: "Крок 21: Сховища даних",
+                text: "Де фізично зберігаються файли відео, які ви дивитесь у реальному часі на YouTube або TikTok?",
+                type: "choice",
+                options: [
+                    "Усередині вашого домашнього роутера",
+                    "На потужних віддалених комп'ютерах-серверах (у хмарних дата-центрах)",
+                    "У повітрі за допомогою супутникових хвиль"
+                ],
+                answer: 1,
+                tip: "Хмарні сервери цілодобово обробляють та роздають мільйони гігабайт відео."
+            },
+            {
+                id: 22,
+                topic: "Загальна інформатика",
+                title: "Крок 22: Швидкість мережі",
+                text: "У яких одиницях вимірюється швидкість завантаження відео з інтернету на твій пристрій?",
+                type: "choice",
+                options: [
+                    "Мегабіти за секунду (Мбіт/с, Mbps)",
+                    "Гігабайти (ГБ, GB)",
+                    "Пікселі на дюйм (PPI)"
+                ],
+                answer: 0,
+                tip: "Швидкість передачі даних — це кількість інформації за одиницю часу."
+            },
+            {
+                id: 23,
+                topic: "Загальна інформатика",
+                title: "Крок 23: Безпечний Інтернет",
+                text: "Тобі надіслали файл із назвою 'new_video.mp4.exe'. Чи безпечно запускати цей файл на комп'ютері?",
+                type: "choice",
+                options: [
+                    "Так, це звичайне якісне відео",
+                    "Ні, це виконуваний файл програми (exe), під виглядом відео може ховатися комп'ютерний вірус",
+                    "Так, якщо запустити його через браузер"
+                ],
+                answer: 1,
+                tip: "Подвійні розширення на кшталт .mp4.exe є класичним трюком зловмисників."
+            },
+            {
+                id: 24,
+                topic: "Загальна інформатика",
+                title: "Крок 24: Авторське право на ПЗ",
+                text: "Які програми для монтажу відео учень може легально використовувати безкоштовно?",
+                type: "choice",
+                options: [
+                    "Програми з відкритим кодом (Open Source) або безкоштовні версії (Freeware)",
+                    "Будь-які зламані версії з піратських сайтів",
+                    "Програми, які вчитель дозволив завантажити незаконно"
+                ],
+                answer: 0,
+                tip: "Використання ліцензійного безкоштовного ПЗ захищає твій комп'ютер від загроз."
+            }
+        ];
+
+        // STREAMING_CHUNK: Setting up Web Audio Engine for immersive feedback...
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            try {
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(550, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.1);
+                } else if (type === 'success') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, audioCtx.currentTime); // A4
+                    osc.frequency.setValueAtTime(554.37, audioCtx.currentTime + 0.08); // C#5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.16); // E5
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else if (type === 'error') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(130, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(80, audioCtx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else if (type === 'victory') {
+                    const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        o.type = 'sine';
+                        o.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.08);
+                        g.gain.setValueAtTime(0.05, audioCtx.currentTime + idx * 0.08);
+                        g.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + idx * 0.08 + 0.3);
+                        o.start(audioCtx.currentTime + idx * 0.08);
+                        o.stop(audioCtx.currentTime + idx * 0.08 + 0.3);
+                    });
+                }
+            } catch (e) {
+                console.warn("Audio Context init missed or blocked by autoplay limits.");
+            }
+        }
+
+        // STREAMING_CHUNK: Starting the quest environment...
+        function startQuest() {
+            lastname = document.getElementById('input-lastname').value.trim();
+            username = document.getElementById('input-firstname').value.trim();
+            classLabel = document.getElementById('input-class').value;
+
+            if (!lastname || !username) {
+                showToast("Помилка реєстрації", "Будь ласка, вкажіть прізвище та ім'я для генерації сертифікату!", "error");
+                playSound('error');
+                return;
+            }
+
+            // Оновлення статистики у шапці
+            document.getElementById('stat-username').innerText = `${username} ${lastname[0]}.`;
+            document.getElementById('header-stats').classList.remove('hidden');
+
+            // Перехід на екран гри
+            document.getElementById('screen-auth').classList.add('hidden');
+            const gameScreen = document.getElementById('screen-game');
+            gameScreen.classList.remove('hidden');
+            gameScreen.classList.add('grid');
+
+            generateProgressDots();
+            loadQuestion();
+            playSound('success');
+        }
+
+        function generateProgressDots() {
+            const container = document.getElementById('progress-dots-container');
+            container.innerHTML = '';
+            for (let i = 1; i <= totalQuestions; i++) {
+                const dot = document.createElement('div');
+                dot.id = `dot-${i}`;
+                dot.className = "h-8 w-full border border-slate-800 rounded-lg flex items-center justify-center font-mono text-xs font-bold text-slate-500 bg-slate-950 transition-all";
+                dot.innerText = i.toString().padStart(2, '0');
+                container.appendChild(dot);
+            }
+        }
+
+        // STREAMING_CHUNK: Loading current question to the user...
+        function loadQuestion() {
+            if (currentStep > totalQuestions) {
+                finishQuest();
+                return;
+            }
+
+            const stepData = questSteps[currentStep - 1];
+            
+            // Тексти та описи
+            document.getElementById('level-indicator').innerText = `${currentStep} з ${totalQuestions}`;
+            document.getElementById('topic-tag').innerText = `Тема: ${stepData.topic}`;
+            document.getElementById('question-step').innerText = `Випробування ${currentStep.toString().padStart(2, '0')}`;
+            document.getElementById('question-title').innerText = stepData.text;
+
+            updateMascotState('thinking');
+
+            const activeDot = document.getElementById(`dot-${currentStep}`);
+            if (activeDot) {
+                activeDot.className = "h-8 w-full border border-teal-500 text-teal-300 bg-teal-950/40 rounded-lg flex items-center justify-center font-mono text-xs font-bold animate-pulse neon-shadow-teal";
+            }
+
+            const answersContainer = document.getElementById('answers-container');
+            answersContainer.innerHTML = '';
+            answersSelected = [];
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = true;
+            nextBtn.className = "bg-slate-800 text-slate-500 border border-slate-700 font-bold px-6 py-2.5 rounded-xl text-sm cursor-not-allowed transition-all";
+
+            // Рендер варіантів
+            stepData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "w-full text-left bg-slate-950 hover:bg-slate-800/80 border border-slate-800 hover:border-teal-500/30 text-slate-300 p-4 rounded-xl text-sm transition-all duration-200 flex items-start gap-3 active:scale-[0.99]";
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-full bg-slate-850 border border-slate-700 text-xs font-bold text-slate-400 flex items-center justify-center shrink-0 uppercase">${String.fromCharCode(97 + idx)}</span>
+                    <span class="leading-relaxed font-medium">${opt}</span>
+                `;
+                btn.onclick = () => selectChoice(idx, btn);
+                answersContainer.appendChild(btn);
+            });
+
+            resetTimer();
+        }
+
+        function selectChoice(index, element) {
+            playSound('click');
+            answersSelected = [index];
+
+            const siblings = element.parentElement.children;
+            for (let child of siblings) {
+                child.className = "w-full text-left bg-slate-950 hover:bg-slate-800/80 border border-slate-800 hover:border-teal-500/30 text-slate-300 p-4 rounded-xl text-sm transition-all duration-200 flex items-start gap-3 active:scale-[0.99]";
+                child.querySelector('span').className = "w-6 h-6 rounded-full bg-slate-850 border border-slate-700 text-xs font-bold text-slate-400 flex items-center justify-center shrink-0 uppercase";
+            }
+
+            element.className = "w-full text-left bg-teal-950/40 border-2 border-teal-500 text-teal-200 p-4 rounded-xl text-sm transition-all duration-200 flex items-start gap-3 active:scale-[0.99] neon-shadow-teal";
+            element.querySelector('span').className = "w-6 h-6 rounded-full bg-teal-500 text-xs font-bold text-white flex items-center justify-center shrink-0 uppercase";
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = false;
+            nextBtn.className = "bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all hover:scale-[1.02] shadow-md shadow-teal-500/10 cursor-pointer";
+        }
+
+        // STREAMING_CHUNK: Processing user response and streak checks...
+        function submitCurrentStep() {
+            clearInterval(timer);
+            const stepData = questSteps[currentStep - 1];
+            let isCorrect = false;
+
+            const selectedIdx = answersSelected[0];
+            if (selectedIdx === stepData.answer) {
+                isCorrect = true;
+            }
+
+            const activeDot = document.getElementById(`dot-${currentStep}`);
+
+            if (isCorrect) {
+                playSound('success');
+                streak++;
+                correctCount++;
+                
+                let addedScore = 100;
+                if (streak > 2) addedScore += (streak - 1) * 20;
+                if (timeLeft > 15) addedScore += 30;
+                score += addedScore;
+
+                if (activeDot) {
+                    activeDot.className = "h-8 w-full border border-emerald-500/40 text-emerald-400 bg-emerald-950/20 rounded-lg flex items-center justify-center font-mono text-xs font-bold neon-shadow-emerald";
+                }
+
+                showToast(`Супер! Комбо x${streak}`, `Правильно! +${addedScore} очок додано до рахунку.`, "success");
+                updateMascotState('happy');
+            } else {
+                playSound('error');
+                streak = 0;
+                shield = Math.max(0, shield - 15);
+
+                if (activeDot) {
+                    activeDot.className = "h-8 w-full border border-rose-500/40 text-rose-400 bg-rose-950/20 rounded-lg flex items-center justify-center font-mono text-xs font-bold neon-shadow-rose";
+                }
+
+                showToast("Помилка!", `Підказка: ${stepData.tip}`, "error");
+                updateMascotState('wrong');
+            }
+
+            checkAchievements();
+
+            // Динамічний розрахунок оцінки (0.25 бала за кожне з 24 запитань)
+            let currentGrade = (correctCount * 0.25).toFixed(2);
+            if (currentGrade.endsWith('.00')) {
+                currentGrade = parseInt(currentGrade).toString();
+            } else if (currentGrade.endsWith('0')) {
+                currentGrade = parseFloat(currentGrade).toFixed(1);
+            }
+
+            document.getElementById('stat-score').innerText = score;
+            document.getElementById('stat-shield').innerText = `${shield}%`;
+            document.getElementById('stat-grade').innerText = `${currentGrade} / 6`;
+
+            const shieldStat = document.getElementById('stat-shield');
+            if (shield < 40) {
+                shieldStat.className = "font-bold text-red-400 animate-pulse";
+            } else {
+                shieldStat.className = "font-bold text-rose-400";
+            }
+
+            const progressPercent = Math.round((currentStep / totalQuestions) * 100);
+            document.getElementById('overall-progress-bar').style.width = `${progressPercent}%`;
+
+            setTimeout(() => {
+                currentStep++;
+                loadQuestion();
+            }, 3000);
+        }
+
+        // STREAMING_CHUNK: Implementing dynamic mascot updates...
+        function updateMascotState(state) {
+            const mascotEmoji = document.getElementById('mascot-emoji');
+            const mascotText = document.getElementById('mascot-text');
+
+            if (state === 'thinking') {
+                mascotEmoji.innerText = '🐱‍🎥';
+                mascotEmoji.className = "text-5xl shrink-0 transition-all duration-300 animate-pulse";
+                mascotText.innerText = `Учень ${username}! Сконцентруйся над питанням №${currentStep}. Режисерська підказка: ${questSteps[currentStep-1].tip}`;
+            } else if (state === 'happy') {
+                mascotEmoji.innerText = '😸🎬';
+                mascotEmoji.className = "text-5xl shrink-0 transition-all duration-300 scale-110";
+                mascotText.innerText = "Знято з першого дублю! Чудова відповідь, продовжуй так само!";
+            } else if (state === 'wrong') {
+                mascotEmoji.innerText = '🙀🍿';
+                mascotEmoji.className = "text-5xl shrink-0 transition-all duration-300";
+                mascotText.innerText = "Стоп, знято невірно! Сцена потребує доопрацювання знань. Наступний дубль!";
+            } else if (state === 'victory') {
+                mascotEmoji.innerText = '🏆🎖️';
+                mascotEmoji.className = "text-5xl shrink-0 transition-all duration-300 animate-bounce";
+                mascotText.innerText = "Ти справжній Оскароносний Медіа-Експерт! Твій сертифікат готовий до друку!";
+            }
+        }
+
+        function checkAchievements() {
+            if (currentStep >= 6) {
+                const b1 = document.getElementById('badge-1');
+                b1.className = "transition-all duration-300 flex flex-col items-center text-center opacity-100 scale-105 text-white";
+                b1.querySelector('span').className = "text-2xl filter drop-shadow-[0_0_8px_rgba(20,184,166,0.5)]";
+            }
+            if (currentStep >= 12) {
+                const b2 = document.getElementById('badge-2');
+                b2.className = "transition-all duration-300 flex flex-col items-center text-center opacity-100 scale-105 text-white";
+                b2.querySelector('span').className = "text-2xl filter drop-shadow-[0_0_8px_rgba(16,185,129,0.5)]";
+            }
+            if (currentStep >= 18) {
+                const b3 = document.getElementById('badge-3');
+                b3.className = "transition-all duration-300 flex flex-col items-center text-center opacity-100 scale-105 text-white";
+                b3.querySelector('span').className = "text-2xl filter drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]";
+            }
+            if (currentStep >= 24) {
+                const b4 = document.getElementById('badge-4');
+                b4.className = "transition-all duration-300 flex flex-col items-center text-center opacity-100 scale-105 text-white";
+                b4.querySelector('span').className = "text-2xl filter drop-shadow-[0_0_8px_rgba(139,92,246,0.5)]";
+            }
+        }
+
+        // STREAMING_CHUNK: Implementing the 25-second timer...
+        function resetTimer() {
+            clearInterval(timer);
+            timeLeft = 25;
+            const timerText = document.getElementById('timer-text');
+            timerText.innerText = `${timeLeft}s`;
+            timerText.className = "font-mono font-bold text-slate-200";
+
+            timer = setInterval(() => {
+                timeLeft--;
+                timerText.innerText = `${timeLeft}s`;
+                
+                if (timeLeft <= 5) {
+                    timerText.className = "font-mono font-bold text-rose-500 animate-pulse";
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    submitTimeout();
+                }
+            }, 1000);
+        }
+
+        function submitTimeout() {
+            playSound('error');
+            streak = 0;
+            shield = Math.max(0, shield - 15);
+
+            const activeDot = document.getElementById(`dot-${currentStep}`);
+            if (activeDot) {
+                activeDot.className = "h-8 w-full border border-rose-500/40 text-rose-400 bg-rose-950/20 rounded-lg flex items-center justify-center font-mono text-xs font-bold neon-shadow-rose";
+            }
+
+            document.getElementById('stat-shield').innerText = `${shield}%`;
+
+            showToast("Час вичерпано!", "Режисер зупинив зйомку через затримку! Втрачено міцність щита.", "error");
+            updateMascotState('wrong');
+
+            setTimeout(() => {
+                currentStep++;
+                loadQuestion();
+            }, 3000);
+        }
+
+        // STREAMING_CHUNK: Delivering final metrics and report results...
+        function finishQuest() {
+            clearInterval(timer);
+            playSound('victory');
+
+            document.getElementById('screen-game').classList.add('hidden');
+            const resultScreen = document.getElementById('screen-result');
+            resultScreen.classList.remove('hidden');
+
+            let finalGradeVal = (correctCount * 0.25).toFixed(2);
+            if (finalGradeVal.endsWith('.00')) {
+                finalGradeVal = parseInt(finalGradeVal).toString();
+            } else if (finalGradeVal.endsWith('0')) {
+                finalGradeVal = parseFloat(finalGradeVal).toFixed(1);
+            }
+
+            document.getElementById('final-grade').innerText = `${finalGradeVal} / 6`;
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('final-shield').innerText = `${shield}%`;
+            
+            let rank = "Початківець медіа";
+            let colorClass = "text-teal-400";
+            if (correctCount >= 22) {
+                rank = "Медіа-Режисер 👑";
+                colorClass = "text-amber-400 font-extrabold";
+            } else if (correctCount >= 18) {
+                rank = "Відео-Аналітик 🎬";
+                colorClass = "text-emerald-400 font-bold";
+            } else if (correctCount >= 12) {
+                rank = "Критик-Спеціаліст 🔍";
+                colorClass = "text-cyan-400";
+            }
+            
+            const rankLabel = document.getElementById('final-rank');
+            rankLabel.innerText = rank;
+            rankLabel.className = `text-lg block leading-8 pt-1 ${colorClass}`;
+
+            document.getElementById('cert-username').innerText = `${lastname} ${username}`;
+            document.getElementById('cert-class').innerText = `Учень ${classLabel}`;
+            
+            document.getElementById('cert-accuracy').innerText = `${correctCount} з ${totalQuestions} правильних`;
+            document.getElementById('cert-grade').innerText = `${finalGradeVal} з 6 балів`;
+
+            let stars = "★☆☆☆☆";
+            if (correctCount >= 22) stars = "★★★★★";
+            else if (correctCount >= 18) stars = "★★★★☆";
+            else if (correctCount >= 14) stars = "★★★☆☆";
+            else if (correctCount >= 9) stars = "★★☆☆☆";
+            document.getElementById('cert-stars').innerText = stars;
+
+            const today = new Date();
+            const day = String(today.getDate()).padStart(2, '0');
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const year = today.getFullYear();
+            document.getElementById('cert-date').innerText = `${day}.${month}.${year}`;
+
+            updateMascotState('victory');
+        }
+
+        function restartQuest() {
+            score = 0;
+            shield = 100;
+            streak = 0;
+            currentStep = 1;
+            correctCount = 0;
+            
+            document.getElementById('stat-score').innerText = "0";
+            document.getElementById('stat-shield').innerText = "100%";
+            document.getElementById('stat-grade').innerText = "0.0 / 6";
+            document.getElementById('overall-progress-bar').style.width = "4%";
+
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-auth').classList.remove('hidden');
+            document.getElementById('header-stats').classList.add('hidden');
+        }
+
+        // STREAMING_CHUNK: Delivering toast feedback for answers...
+        function showToast(title, text, type) {
+            const toast = document.getElementById('toast');
+            const iconWrapper = document.getElementById('toast-icon-wrapper');
+            const icon = document.getElementById('toast-icon');
+            const tTitle = document.getElementById('toast-title');
+            const tText = document.getElementById('toast-text');
+
+            tTitle.innerText = title;
+            tText.innerText = text;
+
+            if (type === 'success') {
+                toast.className = "fixed bottom-5 right-5 z-50 transform translate-y-0 opacity-100 bg-slate-900 border border-emerald-500/40 text-white font-bold text-sm px-5 py-4 rounded-xl shadow-2xl transition-all duration-300 flex items-center gap-3 max-w-sm neon-shadow-emerald";
+                iconWrapper.className = "w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-400";
+                icon.className = "fa-solid fa-circle-check text-base";
+            } else if (type === 'error') {
+                toast.className = "fixed bottom-5 right-5 z-50 transform translate-y-0 opacity-100 bg-slate-900 border border-rose-500/40 text-white font-bold text-sm px-5 py-4 rounded-xl shadow-2xl transition-all duration-300 flex items-center gap-3 max-w-sm neon-shadow-rose";
+                iconWrapper.className = "w-8 h-8 rounded-full bg-rose-500/20 flex items-center justify-center shrink-0 text-rose-400";
+                icon.className = "fa-solid fa-triangle-exclamation text-base";
+            }
+
+            setTimeout(() => {
+                toast.className = "fixed bottom-5 right-5 z-50 transform translate-y-10 opacity-0 bg-slate-900 border border-teal-500/20 text-white font-bold text-sm px-5 py-4 rounded-xl shadow-2xl transition-all duration-300 flex items-center gap-3 max-w-sm";
+            }, 2700);
+        }
+    </script>
+</body>
+</html>
